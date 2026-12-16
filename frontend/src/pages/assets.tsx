@@ -115,6 +115,7 @@ import { formatTransactionTotal, getTransactionTotalCurrency } from '@/lib/asset
 import { MAX_SPLIT_UNITS, canRecordSplit, formatSplitRatio, parseSplitUnits } from '@/lib/asset-split'
 import { compactTickStep, formatCompactNumber, formatCurrency, formatUnits, unitsInputValue } from '@/lib/format'
 import { assetErrorMessage } from '@/lib/asset-error-message'
+import { AssetIncomeSection } from '@/components/asset-income'
 import { SurfacePointerSensor } from '@/lib/drag-surface'
 import { applyWalletOrder, compareWallets, movedSpan, placeInOrder } from '@/lib/manual-order'
 import {
@@ -1501,6 +1502,8 @@ export default function AssetsPage() {
           ) : (
             <AssetDetail assetId={asset.id} currency={asset.currency} locale={locale} dateLocale={dateLocale} purchasePrice={asset.purchase_price} purchaseDate={asset.purchase_date} valuationMethod={asset.valuation_method} transactionCount={asset.transaction_count ?? 0} canWrite={canWrite} />
           )}
+          {/* Payouts move no units, so a synced holding takes them too (#2457). */}
+          <AssetIncomeSection asset={asset} canWrite={canWrite} mask={mask} onChanged={refetchAssetViews} />
           </div>
         )}
       </>
