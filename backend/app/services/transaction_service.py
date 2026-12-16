@@ -3555,6 +3555,10 @@ async def update_transaction(
         )
         for row, row_update, row_splits in prepared_rows:
             _mark_user_edited_hold(row, row_update)
+            # A payout is paid on its credit's date. Moved with the row, before
+            # anything in its update can commit, so the two never part.
+            if row_update.get("date") is not None:
+                await asset_income_service.follow_date(session, row, row_update["date"])
             await _apply_update_to_row(
                 session,
                 user_id,
@@ -3621,11 +3625,6 @@ async def update_transaction(
                 ).scalars().all()
             for row in reached:
                 await settlement_service.check_receiver_settlements(session, row)
-
-    # A payout is paid on its credit's date: moved once every check passed.
-    if "date" in update_data:
-        for row in rows:
-            await asset_income_service.follow_date(session, row)
 
     await session.commit()
     await session.refresh(transaction, ["category", "payee_entity", "splits", "category_lines"])
