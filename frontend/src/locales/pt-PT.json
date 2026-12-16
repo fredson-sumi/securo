@@ -5620,6 +5620,7 @@
     "sectionTitle": "Rendimentos",
     "received": "Recebido {{net}} líquido ({{gross}} bruto)",
     "add": "Adicionar rendimento",
+    "sectionEmpty": "Não ligado a nenhum ativo.",
     "none": "Ainda não há rendimentos registados.",
     "addTitle": "Adicionar rendimento",
     "editTitle": "Editar rendimento",
