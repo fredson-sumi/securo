@@ -5622,6 +5622,7 @@
     "keepsNoCategory": "Kategória nélkül marad",
     "holding": "Eszköz",
     "chooseHolding": "Válasszon eszközt",
+    "searchHolding": "Befektetések keresése",
     "removeHolding": "Eszköz eltávolítása",
     "part": "Rész ({{currency}})",
     "taxIn": "Forrásadó ({{currency}})",

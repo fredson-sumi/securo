@@ -5650,6 +5650,7 @@
     "keepsNoCategory": "Sigue sin categoría",
     "holding": "Activo",
     "chooseHolding": "Elige un activo",
+    "searchHolding": "Buscar inversiones",
     "removeHolding": "Quitar este activo",
     "part": "Parte ({{currency}})",
     "taxIn": "Retención ({{currency}})",
